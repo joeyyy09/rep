@@ -37,6 +37,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.rep.RepApp
+import app.rep.ui.eat.EatScreen
+import app.rep.ui.eat.RecipeListScreen
+import app.rep.ui.eat.RecipeScreen
 import app.rep.ui.session.SessionScreen
 import app.rep.ui.theme.RepColors
 import app.rep.ui.theme.RepType
@@ -66,6 +69,7 @@ fun RepRoot() {
                 onEditDay = { nav.navigate("planday/$it") },
                 onSettings = { nav.navigate("settings") },
                 onSummary = { nav.navigate("summary/$it") },
+                onRecipe = { nav.navigate(if (it.isEmpty()) "recipes" else "recipe/$it") },
             )
         }
         composable("session/{sid}", listOf(navArgument("sid") { type = NavType.LongType })) { b ->
@@ -81,17 +85,19 @@ fun RepRoot() {
             PlanDayScreen(b.arguments!!.getLong("id")) { nav.popBackStack() }
         }
         composable("settings") { SettingsScreen { nav.popBackStack() } }
+        composable("recipes") { RecipeListScreen(onRecipe = { nav.navigate("recipe/$it") }, onBack = { nav.popBackStack() }) }
+        composable("recipe/{id}") { b -> RecipeScreen(b.arguments?.getString("id").orEmpty()) { nav.popBackStack() } }
     }
 }
 
 @Composable
-private fun Main(onSession: (Long) -> Unit, onEditDay: (Long) -> Unit, onSettings: () -> Unit, onSummary: (Long) -> Unit) {
+private fun Main(onSession: (Long) -> Unit, onEditDay: (Long) -> Unit, onSettings: () -> Unit, onSummary: (Long) -> Unit, onRecipe: (String) -> Unit) {
     var tab by rememberSaveable { mutableStateOf(0) }
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f)) {
             when (tab) {
                 0 -> TodayScreen(onSession, onEditDay, onSummary)
-                1 -> Placeholder("Eat", "Meal plan, recipes, dinner prep and the shopping list arrive in M2.")
+                1 -> EatScreen(onRecipe)
                 2 -> Placeholder("Progress", "Bodyweight, strength and history arrive in M3. Every set you log now is already saved for it.")
                 else -> PlanScreen(onEditDay, onSettings)
             }

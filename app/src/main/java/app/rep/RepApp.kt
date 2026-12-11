@@ -1,6 +1,7 @@
 package app.rep
 
 import android.app.Application
+import app.rep.data.MealPlanStore
 import app.rep.data.Prefs
 import app.rep.data.RepDb
 import app.rep.data.Routines
@@ -17,6 +18,7 @@ class RepApp : Application() {
     val prefs by lazy { Prefs(this) }
     val routines by lazy { Routines.parse(assets.open("warmup-cooldown.json").bufferedReader().readText()) }
     val repo by lazy { Repo(db, prefs) }
+    val mealPlan by lazy { MealPlanStore(this) }
 
     override fun onCreate() {
         super.onCreate()

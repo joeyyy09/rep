@@ -157,3 +157,18 @@ data class MachineSetting(@PrimaryKey val exerciseId: String, val text: String)
 
 @Entity
 data class PainFlag(@PrimaryKey val exerciseId: String, val since: Long)
+
+/** Something eaten: a ticked plan meal ([planKey] = "slot|name") or a Quick add ([planKey] = null). */
+@Entity(indices = [Index("date")])
+data class MealLog(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val date: Long,
+    val planKey: String?,
+    val name: String,
+    val kcal: Int,
+    val protein: Double,
+    val at: Long,
+)
+
+@Entity
+data class WaterLog(@PrimaryKey val date: Long, val glasses: Int)

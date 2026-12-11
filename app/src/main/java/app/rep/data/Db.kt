@@ -1,6 +1,7 @@
 package app.rep.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Insert
@@ -95,19 +96,32 @@ interface StateDao {
     @Upsert suspend fun putSetting(m: MachineSetting)
 }
 
+@Dao
+interface MealDao {
+    @Query("SELECT * FROM MealLog WHERE date = :date ORDER BY at") fun day(date: Long): Flow<List<MealLog>>
+    @Insert suspend fun add(m: MealLog)
+    @Query("DELETE FROM MealLog WHERE date = :date AND planKey = :key") suspend fun untick(date: Long, key: String)
+    @Query("DELETE FROM MealLog WHERE id = :id") suspend fun delete(id: Long)
+    @Query("SELECT glasses FROM WaterLog WHERE date = :date") fun water(date: Long): Flow<Int?>
+    @Upsert suspend fun setWater(w: WaterLog)
+}
+
 @Database(
     entities = [
         Exercise::class, PlanDay::class, PlanItem::class, Session::class, SessionExercise::class,
         SetLog::class, ProgressState::class, MachineSetting::class, PainFlag::class,
+        MealLog::class, WaterLog::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)], // v2 adds MealLog + WaterLog (new tables only)
 )
 abstract class RepDb : RoomDatabase() {
     abstract fun exercises(): ExerciseDao
     abstract fun plan(): PlanDao
     abstract fun sessions(): SessionDao
     abstract fun state(): StateDao
+    abstract fun meals(): MealDao
 
     companion object {
         // Never fallbackToDestructiveMigration: add written Migration objects here for every schema change.

@@ -18,3 +18,5 @@ docs/*.md
 mockups/
 screens/
 previous-web-app/
+# Personal files (meal plan to load into the app)
+personal/

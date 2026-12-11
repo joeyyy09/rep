@@ -69,8 +69,46 @@ Every push to `main` builds a new APK and publishes it as the latest release aut
 - Edit any day: reorder exercises, change sets, reps and rest, swap from the library, or add and remove exercises.
 - Mark the machines your gym doesn't have and Rep swaps them out.
 
-### 🍳 Eat and 📊 Progress (coming)
-Day meal plans, recipes, a shopping list and weight logging, then bodyweight trends, strength charts and progress photos.
+### 🍳 Eat (ready)
+- **Your own meal plan**, loaded from a JSON file (see below). It lives only on your phone.
+- **Today's meals** as a checklist. Tick a meal and the calorie and protein rings fill up. Switch between days of the week.
+- **Recipes** with ingredients, per-line macros and steps, including induction power levels.
+- **Quick add** for anything off-plan: presets from your plan, or type the calories and protein.
+- **Eating out?** A meal can be "log later": Rep tells you how much it needs to cover so you still hit your targets.
+- **Shopping list** for the week with tickboxes, plus a water counter.
+
+### 📊 Progress (coming)
+Bodyweight trends, strength charts and progress photos.
+
+## Your meal plan
+
+Meal plans are personal, so none ships with the app. Write a `meal-plan.json`, save it to your phone, and pick it on the Eat tab (or **Settings → Meal plan → Replace**). A file with a mistake is rejected with the reason, and your current plan stays.
+
+```json
+{
+  "format": "rep-meal-plan",
+  "version": 1,
+  "name": "My plan",
+  "targets": { "kcal": 2800, "protein": 120 },
+  "days": [
+    { "weekday": 1, "note": "Shown under the meals",
+      "meals": [
+        { "slot": "Breakfast", "time": "8:30 AM", "name": "Oats, milk and banana", "kcal": 520, "protein": 18 },
+        { "slot": "Dinner", "time": "8:00 PM", "tag": "eggs", "name": "Rice, dal + 4-egg bhurji", "kcal": 860, "protein": 41, "recipe": "egg-bhurji" },
+        { "slot": "Lunch", "name": "Eating out", "kcal": 0, "protein": 0, "logLater": true }
+      ] }
+  ],
+  "recipes": [
+    { "id": "egg-bhurji", "name": "Egg bhurji", "when": "Fresh", "serving": "4 eggs", "kcal": 355, "protein": 25, "minutes": 8,
+      "ingredients": [ { "what": "4 large eggs", "kcal": 288, "protein": 24 }, { "what": "1 onion, chopped" } ],
+      "steps": [ "Oil in the pan · 1200 W · 1 min.", "Onion · 3 min.", "Eggs in, stir until just set." ] }
+  ],
+  "quickAdd": [ { "name": "Egg, 1 large", "kcal": 72, "protein": 6 } ],
+  "shopping": [ { "item": "Eggs, 15", "why": "bhurji + boiled" } ]
+}
+```
+
+`weekday` runs from 1 (Monday) to 7 (Sunday). `recipe` must match a recipe's `id`. `tag`, `time`, `note`, `recipe`, `logLater`, `quickAdd` and `shopping` are optional.
 
 ## Screens
 
@@ -108,6 +146,7 @@ Run the rules tests (time model, schedule, progression) with `./gradlew testDebu
 | Warm-up and cool-down moves | `data/warmup-cooldown.json` |
 | The weekly program (days, sets, reps, rest) | `data/Seed.kt` |
 | Progression, ramp-in, deload, time estimates | `domain/Rules.kt` |
+| Meal plan format and loading | `data/MealPlan.kt` |
 | Colors and fonts | `ui/theme/Theme.kt` |
 
 If you publish your own version, change the `applicationId` in `app/build.gradle.kts` so it can be installed alongside Rep.
@@ -134,6 +173,7 @@ If you publish your own version, change the `applicationId` in `app/build.gradle
 | `domain/Repo.kt` | Today, targets, starting and finishing sessions, swaps, the summary |
 | `session/` | The rest timer service, its alarm, and the full-screen Go |
 | `ui/session/` | Warm-up, exercise pager, video player, rest screen, sheets, cool-down |
+| `ui/eat/` | Eat tab, recipes, Quick add, shopping list |
 | `ui/` | Today, Plan, Settings, Onboarding, Summary |
 
 Built with Kotlin, Jetpack Compose, Room, [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player) and Media3. The Room schema is exported to `app/schemas/` and every change ships with a migration, so updates never wipe your history.

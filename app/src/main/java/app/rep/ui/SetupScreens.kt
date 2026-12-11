@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.rep.RepApp
+import app.rep.ui.eat.rememberMealPlanImport
 import app.rep.data.Settings
 import app.rep.domain.DayNames
 import app.rep.domain.fmtKg
@@ -169,7 +170,13 @@ fun SettingsScreen(onBack: () -> Unit) {
                     StepBtn("+", "Goal up", { upd { it.copy(goal = it.goal + 1) } }, style = RepType.Heading)
                 }
             }
-            SettingRow("Daily targets", "2,800 kcal · 120 g protein · editable with Eat (M2)") {}
+            val plan by app.mealPlan.plan.collectAsState()
+            val importPlan = rememberMealPlanImport()
+            SettingRow("Meal plan", plan?.let { "${it.name} · ${"%,d".format(it.kcalTarget)} kcal · ${it.proteinTarget} g protein a day" } ?: "None loaded: pick your meal-plan.json") {
+                androidx.compose.material3.TextButton(onClick = importPlan) {
+                    Text(if (plan == null) "Load" else "Replace", color = RepColors.Ember, style = RepType.BodyStrong)
+                }
+            }
         }
         Group("Backup") {
             SettingRow("Weekly backup", "Sunday JSON export to a folder you pick · coming in M4") {}

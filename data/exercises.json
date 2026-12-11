@@ -1,0 +1,710 @@
+[
+  {
+    "id": "chestpress",
+    "name": "Machine chest press",
+    "equipment": "machine",
+    "startKg": 25,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "B-zyH8OTlsg",
+    "setup": "Seat height: handles level with the middle of your chest (nipple line). If the machine has a foot lever, use it to bring the handles forward at the start.",
+    "steps": [
+      "Sit with your back and head flat against the pad, feet flat on the floor.",
+      "Squeeze your shoulder blades together and down, and keep them there the whole set. Chest stays up.",
+      "Grip the handles with your wrists straight, knuckles pointing up, elbows about 45° from your body (not flared straight out).",
+      "Press the handles forward until your arms are straight but not locked. Breathe out.",
+      "Bring them back slowly for 2 seconds until your hands are just in front of your chest and you feel a stretch. Don’t let the weight stack touch down.",
+      "Repeat. After the last rep, return the handles slowly to rest."
+    ],
+    "feelIt": "Chest, front shoulders, triceps.",
+    "breathing": "Out as you press, in as you return.",
+    "mistakes": [
+      "Shoulders rolling forward off the pad at the end of the press.",
+      "Seat too low, so you press upward instead of straight ahead.",
+      "Letting the stack bang between reps."
+    ]
+  },
+  {
+    "id": "shoulderpress",
+    "name": "Machine shoulder press",
+    "equipment": "machine",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "yUPzAHvgx40",
+    "setup": "Seat height: handles start at about shoulder or ear level when you sit down.",
+    "steps": [
+      "Sit with your back flat on the pad, feet flat.",
+      "Grip the handles; palms forward or facing in, whichever the machine offers and feels comfortable.",
+      "Brace your stomach so your lower back stays on the pad.",
+      "Press up until your arms are straight but not locked.",
+      "Lower slowly for 2 seconds back to shoulder level."
+    ],
+    "feelIt": "Shoulders and triceps.",
+    "breathing": "Out as you press.",
+    "mistakes": [
+      "Arching your lower back off the pad.",
+      "Stopping halfway down.",
+      "Shrugging your shoulders up to your ears."
+    ]
+  },
+  {
+    "id": "pecdeck",
+    "name": "Pec deck (machine fly)",
+    "equipment": "machine",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "-DZXcuPi4vk",
+    "setup": "Seat height: handles at chest height. Set the arms so that at the start you feel a gentle stretch, not a painful one.",
+    "steps": [
+      "Sit with your back flat against the pad, feet on the floor.",
+      "Hold the handles with a slight bend in your elbows, arms open wide.",
+      "Bring the handles together in front of your chest in a hugging motion.",
+      "Squeeze your chest for one second when they meet.",
+      "Open your arms slowly for 2 seconds until you feel the stretch again."
+    ],
+    "feelIt": "Middle of the chest.",
+    "breathing": "Out as you squeeze.",
+    "mistakes": [
+      "Pushing with your hands instead of bringing your upper arms together.",
+      "Opening so far back it hurts the front of the shoulder."
+    ]
+  },
+  {
+    "id": "cablelat",
+    "name": "Cable lateral raise",
+    "equipment": "cable",
+    "startKg": 2.5,
+    "perSide": true,
+    "increment": 2.5,
+    "youtubeId": "-CAGLnWUkWA",
+    "setup": "Pulley at its lowest point, single D-handle attached.",
+    "steps": [
+      "Stand side-on to the cable stack, about a foot away.",
+      "Hold the handle with the hand farthest from the machine, so the cable crosses in front of your body. Hold the machine with the other hand.",
+      "With a slight bend in the elbow, raise your arm out to the side until your hand is at shoulder height.",
+      "Pause one second, then lower slowly over 2–3 seconds.",
+      "Do all reps, then turn around and do the other arm. Both sides count as one set."
+    ],
+    "feelIt": "Side of the shoulder.",
+    "breathing": "Out as you raise.",
+    "mistakes": [
+      "Leaning away from the machine to cheat the weight up.",
+      "Shrugging.",
+      "Raising above shoulder height."
+    ]
+  },
+  {
+    "id": "pushdown",
+    "name": "Rope triceps pushdown",
+    "equipment": "cable",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "vPeQu_L-1n0",
+    "setup": "Pulley at the top, rope attached.",
+    "steps": [
+      "Hold one end of the rope in each hand, step close to the machine and lean forward very slightly.",
+      "Tuck your elbows against your sides. They stay pinned there.",
+      "Push the rope down until your arms are completely straight, spreading the rope ends apart at the bottom.",
+      "Squeeze your triceps for one second.",
+      "Let your hands come back up slowly until your forearms are just above parallel to the floor."
+    ],
+    "feelIt": "Back of the upper arm.",
+    "breathing": "Out as you push.",
+    "mistakes": [
+      "Elbows drifting forward.",
+      "Leaning over the rope and using bodyweight."
+    ]
+  },
+  {
+    "id": "ohext",
+    "name": "Overhead cable triceps extension",
+    "equipment": "cable",
+    "startKg": 10,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "AUsSlsBu5eg",
+    "setup": "Pulley at about hip or chest height, rope attached.",
+    "steps": [
+      "Hold the rope, turn your back to the machine and step forward into a split stance, leaning slightly forward.",
+      "Start with your hands behind your head, elbows pointing forward beside your ears.",
+      "Straighten your arms forward and up until they lock out. Your elbows stay where they are.",
+      "Bend your elbows slowly to bring the rope back behind your head for a deep stretch."
+    ],
+    "feelIt": "Back of the upper arm, especially near the armpit.",
+    "breathing": "Out as you extend.",
+    "mistakes": [
+      "Elbows flaring wide.",
+      "Moving the whole arm instead of just the forearm."
+    ]
+  },
+  {
+    "id": "pulldown",
+    "name": "Lat pulldown",
+    "equipment": "machine",
+    "startKg": 30,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "AOpi-p0cJkc",
+    "setup": "Thigh pad set so your legs are locked in snugly. Long straight bar attached.",
+    "steps": [
+      "Stand, grab the bar a little wider than shoulder width with palms facing away, then sit down holding it.",
+      "Arms straight, chest up, lean back very slightly.",
+      "Pull the bar to your upper chest by driving your elbows down toward your back pockets.",
+      "Squeeze your shoulder blades down and together for a moment.",
+      "Let the bar rise slowly for 2 seconds until your arms are straight and you feel a stretch under your armpits."
+    ],
+    "feelIt": "Lats (sides of your upper back), biceps a little.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Leaning far back and swinging.",
+      "Pulling the bar behind your neck.",
+      "Not letting the arms straighten at the top."
+    ]
+  },
+  {
+    "id": "cablerow",
+    "name": "Seated cable row",
+    "equipment": "cable",
+    "startKg": 30,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "oFtfkSElE0s",
+    "setup": "V-handle attached to the low row cable.",
+    "steps": [
+      "Sit with your feet on the foot plates, knees slightly bent.",
+      "Grab the handle and sit upright with arms straight in front. Chest up, shoulders down.",
+      "Pull the handle to your lower ribs, elbows close to your body.",
+      "Squeeze your shoulder blades together for one second.",
+      "Straighten your arms slowly and let your shoulders reach forward a little, without rounding your lower back."
+    ],
+    "feelIt": "Middle back and lats.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Rocking your body back and forth.",
+      "Shrugging your shoulders up."
+    ]
+  },
+  {
+    "id": "straightarm",
+    "name": "Straight-arm cable pulldown",
+    "equipment": "cable",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "3sNc3hgtyjM",
+    "setup": "Pulley at the top, straight bar or rope attached.",
+    "steps": [
+      "Stand facing the machine, step back one or two steps and hinge forward slightly at the hips.",
+      "Hold the bar with arms straight out in front at about head height, slight bend in the elbows.",
+      "Keeping arms straight, sweep the bar down in an arc to your thighs.",
+      "Squeeze your lats for one second.",
+      "Let the bar rise slowly back to head height."
+    ],
+    "feelIt": "Lats.",
+    "breathing": "Out as you pull down.",
+    "mistakes": [
+      "Bending the elbows so it turns into a pushdown.",
+      "Using momentum."
+    ]
+  },
+  {
+    "id": "facepull",
+    "name": "Face pull",
+    "equipment": "cable",
+    "startKg": 10,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "eTCBSFlCJ_s",
+    "setup": "Pulley at forehead height, rope attached.",
+    "steps": [
+      "Hold one rope end in each hand, thumbs pointing back toward you. Step back until your arms are straight.",
+      "Pull the rope toward your forehead, spreading the ends apart, elbows high and level with your shoulders.",
+      "Finish with your hands beside your ears. Hold one second.",
+      "Return slowly to straight arms."
+    ],
+    "feelIt": "Back of the shoulders and upper back. Good for posture.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Elbows dropping (turns into a row).",
+      "Going too heavy and leaning back."
+    ]
+  },
+  {
+    "id": "preacher",
+    "name": "Machine preacher curl",
+    "equipment": "machine",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "dnJ1vNlhzHY",
+    "setup": "Seat height: your armpits sit snugly over the top of the pad, upper arms flat on it.",
+    "steps": [
+      "Sit down and place the back of your upper arms flat on the pad.",
+      "Grip the handles, palms up.",
+      "Curl the handles up toward your shoulders.",
+      "Squeeze for one second at the top.",
+      "Lower slowly over 2–3 seconds until your arms are almost straight."
+    ],
+    "feelIt": "Biceps.",
+    "breathing": "Out as you curl.",
+    "mistakes": [
+      "Lifting your elbows off the pad.",
+      "Dropping the weight fast at the bottom (hard on the elbow)."
+    ]
+  },
+  {
+    "id": "ropehammer",
+    "name": "Cable rope hammer curl",
+    "equipment": "cable",
+    "startKg": 10,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "PslvRTdHJHY",
+    "setup": "Pulley at the bottom, rope attached.",
+    "steps": [
+      "Stand facing the machine holding the rope ends, palms facing each other.",
+      "Elbows at your sides.",
+      "Curl the rope up toward your shoulders, palms still facing in.",
+      "Squeeze, then lower slowly to straight arms."
+    ],
+    "feelIt": "Biceps and forearms.",
+    "breathing": "Out as you curl.",
+    "mistakes": [
+      "Swinging.",
+      "Elbows moving forward."
+    ]
+  },
+  {
+    "id": "machinerow",
+    "name": "Chest-supported machine row",
+    "equipment": "machine",
+    "startKg": 25,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "Y8yIJvSEB3U",
+    "setup": "Seat height: handles at chest height when your chest rests on the pad.",
+    "steps": [
+      "Sit with your chest against the pad, feet planted.",
+      "Grab the handles with arms straight.",
+      "Pull the handles toward your lower ribs, driving your elbows back.",
+      "Squeeze your shoulder blades together for one second.",
+      "Return slowly until your arms are straight and your shoulders reach forward slightly."
+    ],
+    "feelIt": "Middle back, lats, rear shoulders.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Chest coming off the pad.",
+      "Short jerky reps."
+    ]
+  },
+  {
+    "id": "highrow",
+    "name": "Iso-lateral high row",
+    "equipment": "plates",
+    "startKg": 10,
+    "perSide": true,
+    "increment": 2.5,
+    "youtubeId": "oXow-EJlZMU",
+    "setup": "Plate-loaded machine. Seat height: you can just reach the handles with arms fully stretched. Thigh pad snug.",
+    "steps": [
+      "Sit with your chest against the pad, thighs locked under the pad.",
+      "Reach up and grab the handles with arms straight.",
+      "Pull down and back, driving your elbows toward your hips.",
+      "Squeeze your back for one second.",
+      "Let the handles rise slowly to a full stretch."
+    ],
+    "feelIt": "Lats and upper back.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Lifting your chest off the pad.",
+      "Not reaching full stretch at the top."
+    ]
+  },
+  {
+    "id": "cgpulldown",
+    "name": "Close-grip lat pulldown",
+    "equipment": "machine",
+    "startKg": 30,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "IjoFCmLX7z0",
+    "setup": "V-handle attached to the lat pulldown. Thigh pad snug.",
+    "steps": [
+      "Sit with your thighs under the pad, arms straight up holding the V-handle.",
+      "Pull the handle to your upper chest, leaning back only slightly.",
+      "Squeeze your back for a moment.",
+      "Let it rise slowly until your arms are straight."
+    ],
+    "feelIt": "Lats, lower part of the back.",
+    "breathing": "Out as you pull.",
+    "mistakes": [
+      "Using momentum.",
+      "Pulling with the arms only: think elbows down to your hips."
+    ]
+  },
+  {
+    "id": "revpec",
+    "name": "Reverse pec deck",
+    "equipment": "machine",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "Y7ZKBP5bMwg",
+    "setup": "Set the pec deck handles to the rear position. Seat height: handles at shoulder height.",
+    "steps": [
+      "Sit facing the machine with your chest against the pad.",
+      "Hold the handles with arms straight out in front and a slight bend in the elbows.",
+      "Sweep your arms back and out until they line up with your body.",
+      "Pause one second, then return slowly."
+    ],
+    "feelIt": "Back of the shoulders.",
+    "breathing": "Out as you sweep back.",
+    "mistakes": [
+      "Shrugging.",
+      "Jerking the weight."
+    ]
+  },
+  {
+    "id": "cablecurl",
+    "name": "Cable curl",
+    "equipment": "cable",
+    "startKg": 10,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "_hRnRorKRWs",
+    "setup": "Straight bar on the low pulley.",
+    "steps": [
+      "Stand facing the machine holding the bar palms up, elbows at your sides.",
+      "Curl the bar up to your shoulders.",
+      "Squeeze one second.",
+      "Lower slowly. Don’t let the stack touch down between reps."
+    ],
+    "feelIt": "Biceps.",
+    "breathing": "Out as you curl.",
+    "mistakes": [
+      "Leaning back.",
+      "Elbows drifting forward."
+    ]
+  },
+  {
+    "id": "legpress",
+    "name": "Leg press",
+    "equipment": "plates",
+    "startKg": 20,
+    "perSide": true,
+    "increment": 5,
+    "youtubeId": "K5n2vg3oZa4",
+    "setup": "Plate-loaded 45° leg press. Start with 20 kg on each side on top of the sled.",
+    "steps": [
+      "Sit with your back and head flat on the pad.",
+      "Feet in the middle of the platform, shoulder width apart, toes slightly out.",
+      "Push the platform up and twist the safety handles open.",
+      "Lower slowly until your knees are bent to about 90°, as long as your lower back stays on the pad.",
+      "Press back up through your heels and midfoot. Stop just before your knees lock.",
+      "After the last rep, close the safety handles before getting out."
+    ],
+    "feelIt": "Thighs and glutes.",
+    "breathing": "In on the way down, out as you push.",
+    "mistakes": [
+      "Lower back rolling off the pad.",
+      "Locking the knees hard at the top.",
+      "Knees caving in."
+    ]
+  },
+  {
+    "id": "hacksquat",
+    "name": "Hack squat machine",
+    "equipment": "plates",
+    "startKg": 10,
+    "perSide": true,
+    "increment": 5,
+    "youtubeId": "-lAnEGH2blE",
+    "setup": "Plate-loaded. Start with just 10 kg on each side; the sled itself is heavy. If your gym has no hack squat, do leg press again here.",
+    "steps": [
+      "Step in with your back flat against the pad and shoulders under the shoulder pads.",
+      "Feet shoulder width in the middle of the platform, toes slightly out.",
+      "Stand up to lift the sled and release the safety handles.",
+      "Lower slowly for 2 seconds until your thighs are about parallel to the platform. Knees travel over your toes.",
+      "Push up through your whole foot to stand. Don’t lock your knees.",
+      "Put the safety handles back before stepping out."
+    ],
+    "feelIt": "Front of the thighs, glutes.",
+    "breathing": "In on the way down, out as you push.",
+    "mistakes": [
+      "Heels lifting.",
+      "Going only a quarter of the way down.",
+      "Lower back peeling off the pad."
+    ]
+  },
+  {
+    "id": "legext",
+    "name": "Leg extension",
+    "equipment": "machine",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "iW83kMs0OHw",
+    "setup": "Back pad set so your knees line up with the machine’s pivot point. Ankle pad on your lower shins.",
+    "steps": [
+      "Sit back against the pad and hold the side handles.",
+      "Straighten your legs fully.",
+      "Squeeze your thighs for one second at the top.",
+      "Lower slowly for 2 seconds."
+    ],
+    "feelIt": "Front of the thighs.",
+    "breathing": "Out as you straighten.",
+    "mistakes": [
+      "Kicking the weight up fast.",
+      "Hips lifting off the seat."
+    ]
+  },
+  {
+    "id": "legcurl",
+    "name": "Lying leg curl",
+    "equipment": "machine",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "SbSNUXPRkc8",
+    "setup": "Ankle pad sits just above your heels when you lie down.",
+    "steps": [
+      "Lie face down with your knees just off the edge of the bench.",
+      "Hold the handles and press your hips into the bench.",
+      "Curl your heels toward your backside as far as you can.",
+      "Squeeze for one second, then lower slowly over 2–3 seconds."
+    ],
+    "feelIt": "Hamstrings.",
+    "breathing": "Out as you curl.",
+    "mistakes": [
+      "Hips lifting off the pad.",
+      "Dropping the weight fast."
+    ]
+  },
+  {
+    "id": "seatcurl",
+    "name": "Seated leg curl",
+    "equipment": "machine",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "Z5pRnXaCjpM",
+    "setup": "Knees in line with the pivot, roller pad on the back of your lower legs, thigh pad pressed firmly down.",
+    "steps": [
+      "Sit back with legs straight out on the pad.",
+      "Lock the thigh pad down tight.",
+      "Curl your heels down and back as far as you can.",
+      "Squeeze for one second, then return slowly."
+    ],
+    "feelIt": "Hamstrings.",
+    "breathing": "Out as you curl.",
+    "mistakes": [
+      "Thigh pad too loose.",
+      "Letting the weight yank your legs back up."
+    ]
+  },
+  {
+    "id": "calf",
+    "name": "Standing calf raise machine",
+    "equipment": "machine",
+    "startKg": 30,
+    "perSide": false,
+    "increment": 5,
+    "youtubeId": "ucy86plaufg",
+    "setup": "Shoulder pads set so you have to bend your knees slightly to get under them.",
+    "steps": [
+      "Stand with the balls of your feet on the edge of the step and shoulders under the pads.",
+      "Stand up to lift the weight.",
+      "Let your heels drop as low as they go and hold the stretch for one second.",
+      "Rise onto your toes as high as you can and squeeze for one second.",
+      "Knees stay straight but not locked. No bouncing."
+    ],
+    "feelIt": "Calves.",
+    "breathing": "Steady.",
+    "mistakes": [
+      "Bouncing through tiny reps.",
+      "Bending the knees to help."
+    ]
+  },
+  {
+    "id": "seatcalf",
+    "name": "Seated calf raise",
+    "equipment": "machine",
+    "startKg": 15,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "pz66Bw6HJ4s",
+    "setup": "Knee pad set to press snugly on your lower thighs.",
+    "steps": [
+      "Sit with the balls of your feet on the step and the pad on your lower thighs.",
+      "Lift slightly and release the safety lever.",
+      "Lower your heels as far as possible and hold for one second.",
+      "Push up onto your toes as high as you can and squeeze.",
+      "After the last rep, lock the safety lever again."
+    ],
+    "feelIt": "Calves (the deeper, lower part).",
+    "breathing": "Steady.",
+    "mistakes": [
+      "Bouncing.",
+      "Partial range."
+    ]
+  },
+  {
+    "id": "captain",
+    "name": "Captain’s chair knee raise",
+    "equipment": "bw",
+    "startKg": 0,
+    "perSide": false,
+    "increment": 0,
+    "youtubeId": "7KDDZtaUaxw",
+    "setup": "The tall station with forearm pads and a back pad.",
+    "steps": [
+      "Step up, put your forearms on the pads and grip the handles. Back flat against the pad, legs hanging.",
+      "Tighten your stomach.",
+      "Bring your knees up toward your chest, curling your hips slightly at the top.",
+      "Lower slowly until your legs are straight. No swinging. Log 0 kg."
+    ],
+    "feelIt": "Lower abs.",
+    "breathing": "Out as you lift.",
+    "mistakes": [
+      "Swinging the legs.",
+      "Only lifting knees to hip height."
+    ]
+  },
+  {
+    "id": "inclinepress",
+    "name": "Incline chest press machine",
+    "equipment": "machine",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "ig0NyNlSce4",
+    "setup": "Seat height: handles start at upper chest level. Plate-loaded versions: start with 10 kg each side.",
+    "steps": [
+      "Sit back against the inclined pad, feet flat.",
+      "Pinch your shoulder blades together and keep your chest up.",
+      "Press the handles up and forward until your arms are straight but not locked.",
+      "Lower slowly for 2 seconds until your hands are near your upper chest."
+    ],
+    "feelIt": "Upper chest, front shoulders, triceps.",
+    "breathing": "Out as you press.",
+    "mistakes": [
+      "Shoulders rolling forward.",
+      "Bouncing at the bottom."
+    ]
+  },
+  {
+    "id": "cablefly",
+    "name": "Cable crossover fly",
+    "equipment": "cable",
+    "startKg": 5,
+    "perSide": true,
+    "increment": 2.5,
+    "youtubeId": "Hh7UC-I3k_U",
+    "setup": "Both pulleys at shoulder height, single handles on each.",
+    "steps": [
+      "Hold one handle in each hand and step forward between the towers into a split stance.",
+      "Arms out wide with a slight bend in the elbows, chest up.",
+      "Bring your hands together in front of your chest like hugging a big tree.",
+      "Squeeze your chest for one second.",
+      "Open your arms slowly until you feel a stretch. Your elbow bend stays the same."
+    ],
+    "feelIt": "Chest.",
+    "breathing": "Out as you squeeze.",
+    "mistakes": [
+      "Bending and straightening the elbows (turns into a press).",
+      "Going too heavy and losing balance."
+    ]
+  },
+  {
+    "id": "latraisem",
+    "name": "Lateral raise machine",
+    "equipment": "machine",
+    "startKg": 10,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "4uOsyJ4YOtk",
+    "setup": "Seat height: your shoulders line up with the machine’s pivot points. Arm pads rest on the outside of your elbows.",
+    "steps": [
+      "Sit with your chest against the pad (or back against it, depending on the machine).",
+      "Place your elbows against the pads, arms bent.",
+      "Raise your elbows out to the sides until they reach shoulder height.",
+      "Pause one second, then lower slowly."
+    ],
+    "feelIt": "Side of the shoulders.",
+    "breathing": "Out as you raise.",
+    "mistakes": [
+      "Shrugging up.",
+      "Jerking the weight."
+    ]
+  },
+  {
+    "id": "dipmachine",
+    "name": "Seated dip machine",
+    "equipment": "machine",
+    "startKg": 30,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "Zg0tT27iYuY",
+    "setup": "Seat height: handles about level with your lower chest when your elbows are bent.",
+    "steps": [
+      "Sit tall with your back against the pad, grip the handles.",
+      "Press the handles down until your arms are straight. Squeeze your triceps.",
+      "Let your hands rise slowly until your elbows are bent about 90°."
+    ],
+    "feelIt": "Triceps and lower chest.",
+    "breathing": "Out as you press.",
+    "mistakes": [
+      "Shrugging at the top of the rep.",
+      "Bouncing."
+    ]
+  },
+  {
+    "id": "backext",
+    "name": "45° back extension",
+    "equipment": "bw",
+    "startKg": 0,
+    "perSide": false,
+    "increment": 0,
+    "youtubeId": "xyV2rF8ismg",
+    "setup": "Hip pad sits just below the crease of your hips, so you can bend freely at the hips.",
+    "steps": [
+      "Lock your heels under the ankle pads, hips on the pad, body in a straight line.",
+      "Cross your arms on your chest.",
+      "Hinge forward at the hips, keeping your back flat, until you feel a stretch in your hamstrings.",
+      "Squeeze your glutes to come back up to a straight line. Don’t arch past straight.",
+      "Bodyweight to start. Once 12 is easy, hold a weight plate to your chest."
+    ],
+    "feelIt": "Glutes, hamstrings, lower back.",
+    "breathing": "Out on the way up.",
+    "mistakes": [
+      "Hyper-arching at the top.",
+      "Pad too high so you can’t bend at the hips."
+    ]
+  },
+  {
+    "id": "cablecrunch",
+    "name": "Cable crunch",
+    "equipment": "cable",
+    "startKg": 20,
+    "perSide": false,
+    "increment": 2.5,
+    "youtubeId": "0KEP6A1deBE",
+    "setup": "Rope on the high pulley.",
+    "steps": [
+      "Kneel facing the machine, about an arm’s length away.",
+      "Hold the rope ends beside your head.",
+      "Crunch down by curling your ribs toward your hips, elbows toward your knees.",
+      "Hips stay still; only your spine curls.",
+      "Return slowly to the start."
+    ],
+    "feelIt": "Abs.",
+    "breathing": "Out hard as you crunch.",
+    "mistakes": [
+      "Sitting back with the hips.",
+      "Pulling with the arms."
+    ]
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "warmup": {
+    "push": [
+      {
+        "name": "Easy cardio",
+        "amount": "5 min",
+        "how": "Cross trainer or bike at an easy pace. You should be warm and breathing a little faster, not tired."
+      },
+      {
+        "name": "Arm circles",
+        "amount": "10 forward, 10 back",
+        "how": "Arms straight out to the sides. Start with small circles and make them bigger."
+      },
+      {
+        "name": "Cable pull-aparts",
+        "amount": "15 reps",
+        "how": "Two single handles on the lightest pin at chest height, straight arms. Pull your hands apart, squeeze your shoulder blades, return slowly."
+      },
+      {
+        "name": "Wall slides",
+        "amount": "10 reps",
+        "how": "Back against a wall, arms in a goalpost shape touching it. Slide them up overhead and back down, keeping elbows and wrists on the wall."
+      },
+      {
+        "name": "Push-ups",
+        "amount": "10 reps",
+        "how": "On your knees is fine. Slow and controlled."
+      },
+      {
+        "name": "Scapular push-ups",
+        "amount": "10 reps",
+        "how": "In a push-up position with straight arms, let your chest sink between your shoulder blades, then push the floor away to spread them. Arms never bend."
+      }
+    ],
+    "pull": [
+      {
+        "name": "Easy cardio",
+        "amount": "5 min",
+        "how": "Rowing machine or bike at an easy pace."
+      },
+      {
+        "name": "Cat–cow",
+        "amount": "8 slow reps",
+        "how": "On hands and knees, round your back up like a cat, then let your belly sink and lift your chest."
+      },
+      {
+        "name": "Dead hang",
+        "amount": "2 × 20 s",
+        "how": "Hang from a pull-up bar with relaxed shoulders. Stretches the lats and loosens the shoulders."
+      },
+      {
+        "name": "Scapular pull-ups",
+        "amount": "8 reps",
+        "how": "Hanging with straight arms, pull your shoulders down away from your ears without bending your elbows, then relax."
+      },
+      {
+        "name": "Cable pull-aparts",
+        "amount": "15 reps",
+        "how": "Two single handles on the lightest pin at chest height, straight arms. Pull your hands apart, squeeze your shoulder blades, return slowly."
+      },
+      {
+        "name": "Light face pulls",
+        "amount": "15 reps",
+        "how": "Same as the face pull exercise, with very light weight."
+      }
+    ],
+    "legs": [
+      {
+        "name": "Easy cardio",
+        "amount": "5 min",
+        "how": "Bike or incline walk at an easy pace."
+      },
+      {
+        "name": "Leg swings",
+        "amount": "10 each leg, front-back and side-side",
+        "how": "Hold a rack for balance and swing one leg loosely."
+      },
+      {
+        "name": "Bodyweight squats",
+        "amount": "15 reps",
+        "how": "Full depth, slow, arms out in front for balance."
+      },
+      {
+        "name": "Glute bridges",
+        "amount": "15 reps",
+        "how": "Lie on your back, knees bent, push hips up and squeeze your glutes for one second."
+      },
+      {
+        "name": "World’s greatest stretch",
+        "amount": "3 each side",
+        "how": "Step into a deep lunge, put both hands on the floor inside the front foot, then rotate the inside arm up to the ceiling."
+      },
+      {
+        "name": "Walking lunges",
+        "amount": "6 each leg",
+        "how": "Slow steps, back knee close to the floor."
+      }
+    ]
+  },
+  "cooldown": {
+    "push": [
+      {
+        "name": "Doorway chest stretch",
+        "amount": "30 s each side",
+        "how": "Forearm on a doorframe or rack upright at shoulder height, step through until you feel the chest stretch."
+      },
+      {
+        "name": "Overhead triceps stretch",
+        "amount": "30 s each side",
+        "how": "Reach one hand down your upper back and gently push the elbow with the other hand."
+      }
+    ],
+    "pull": [
+      {
+        "name": "Lat stretch",
+        "amount": "30 s each side",
+        "how": "Hold a rack upright with one hand, sit your hips back and away until you feel the side of your back stretch."
+      },
+      {
+        "name": "Child’s pose",
+        "amount": "45 s",
+        "how": "Kneel, sit back on your heels and reach your arms forward on the floor."
+      }
+    ],
+    "legs": [
+      {
+        "name": "Hamstring stretch",
+        "amount": "30 s each leg",
+        "how": "Heel on a low bench, leg straight, hinge forward with a flat back."
+      },
+      {
+        "name": "Couch stretch",
+        "amount": "30 s each leg",
+        "how": "Back knee on the floor near a bench, foot up on the bench behind you, squeeze the glute."
+      },
+      {
+        "name": "Calf stretch",
+        "amount": "30 s each leg",
+        "how": "Hands on a wall, one leg straight behind with the heel down."
+      }
+    ]
+  }
+}

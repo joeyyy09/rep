@@ -1,0 +1,143 @@
+<div align="center">
+
+<img src="docs/icon.png" width="96" alt="Rep icon" />
+
+# Rep
+
+**A gym app that tells you exactly what to lift tonight, and shows you how.**
+
+Rep runs your session on the gym floor: the weight for every set, form videos looping inside the app, a rest timer on your lock screen, and next session's weight worked out from how this one went.
+
+[![Build APK](https://github.com/joeyyy09/rep/actions/workflows/build.yml/badge.svg)](https://github.com/joeyyy09/rep/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/joeyyy09/rep?label=download&color=ff6b2c)](https://github.com/joeyyy09/rep/releases/latest)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-3ddc84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff?logo=kotlin&logoColor=white)
+
+<br/>
+
+<img src="docs/screenshots/today.png" width="24%" alt="Today screen" />
+<img src="docs/screenshots/exercise.png" width="24%" alt="An exercise with its form video" />
+<img src="docs/screenshots/rest.png" width="24%" alt="Rest timer" />
+<img src="docs/screenshots/summary.png" width="24%" alt="Session summary" />
+
+</div>
+
+---
+
+## Why Rep?
+
+Most gym apps are logbooks: they wait for you to decide what to do, then write it down. Rep decides for you:
+
+- **It knows tonight's session.** Open it and Today shows the day, every exercise, the weight to use, and when you'll be done.
+- **It shows you how.** Each exercise has a form video that loops in the app, plus setup, steps, what you should feel, and common mistakes.
+- **It moves the weight for you.** Hit the top of the rep range on every set and the weight goes up next time. Struggle twice in a row and it backs off. Say something hurts and it stops adding weight.
+
+Machines and cables only, built for short evening sessions.
+
+## Download
+
+1. On your phone, open **[github.com/joeyyy09/rep/releases/latest](https://github.com/joeyyy09/rep/releases/latest)**.
+2. Tap **`rep.apk`** under *Assets*, then open the file to install it. Android asks you to allow installs from your browser the first time.
+3. Open Rep. Setup takes one screen: when you train, which machines your gym has, and the permissions for the rest timer.
+
+Every push to `main` builds a new APK and publishes it as the latest release automatically. All releases are signed with the same key, so a new APK installs over the old one and keeps your history.
+
+## Features
+
+### 🏋️ Train (ready)
+- **Today**: the day's session, its exercises and weights, the week strip, and the time you'll finish.
+- **Warm-up**: a cardio timer, mobility moves to tick off, and two warm-up sets on the first machine.
+- **Exercise pages**: swipe between exercises. Log weight and reps for each set, tap ✓, and rate how many reps you had left (4+, 2–3, 0–1).
+- **Form videos** play inside the app, muted, on a loop. Set your own loop range or replace the video with your own link.
+- **Machine taken / Hurts**: swap to another exercise for the same muscle, just for tonight or for good.
+- **Cool-down**: timed stretches, with left and right sides.
+- **Summary**: time, working sets, total kg, records, and what to do next time for every exercise.
+
+### ⏱️ Rest timer
+- Starts when you tick a set: 2 min, 90 s or 60 s depending on the exercise.
+- Shows on the lock screen with **+15 s** and **Skip** buttons.
+- At 0:00 it buzzes twice and shows **Go**. If headphones are connected it plays a short sound and lowers your music for a moment.
+- Uses one exact alarm, so it fires on time even with the screen off.
+
+### 📈 Progression
+- **Weeks 1–2** are a ramp-in with 2 working sets per exercise; full sets from week 3.
+- **Every 8th week** Rep offers a deload at 60% of your weights.
+- **Missed days** shift the schedule instead of skipping a muscle group.
+- **Back after a break?** It offers to restart at 90%.
+
+### 🗓️ Plan
+- Edit any day: reorder exercises, change sets, reps and rest, swap from the library, or add and remove exercises.
+- Mark the machines your gym doesn't have and Rep swaps them out.
+
+### 🍳 Eat and 📊 Progress (coming)
+Day meal plans, recipes, a shopping list and weight logging, then bodyweight trends, strength charts and progress photos.
+
+## Screens
+
+<p align="center">
+<img src="docs/screenshots/today.png" width="30%" alt="Today" />
+<img src="docs/screenshots/exercise.png" width="30%" alt="Exercise page" />
+<img src="docs/screenshots/rest.png" width="30%" alt="Rest timer" />
+</p>
+<p align="center">
+<img src="docs/screenshots/summary.png" width="30%" alt="Session summary" />
+<img src="docs/screenshots/plan.png" width="30%" alt="Editing a day in Plan" />
+</p>
+
+## Build it yourself
+
+You need JDK 17 or newer and the Android SDK (Android Studio installs both).
+
+```bash
+git clone https://github.com/joeyyy09/rep.git
+cd rep
+./gradlew assembleRelease
+```
+
+The APK is written to `app/build/outputs/apk/release/app-release.apk`. It's signed with the debug key, so you can install it directly.
+
+Run the rules tests (time model, schedule, progression) with `./gradlew testDebugUnitTest`.
+
+**Fork it and get your own builds:** the workflow in `.github/workflows/build.yml` runs the tests and builds the APK on every push to `main`, then publishes it as a GitHub Release. Enable Actions on your fork and your builds show up under *Releases*.
+
+### Make it your own
+
+| Want to change... | Look at |
+|---|---|
+| Exercises, start weights, videos, form notes | `data/exercises.json` |
+| Warm-up and cool-down moves | `data/warmup-cooldown.json` |
+| The weekly program (days, sets, reps, rest) | `data/Seed.kt` |
+| Progression, ramp-in, deload, time estimates | `domain/Rules.kt` |
+| Colors and fonts | `ui/theme/Theme.kt` |
+
+If you publish your own version, change the `applicationId` in `app/build.gradle.kts` so it can be installed alongside Rep.
+
+## How it works
+
+```
+ tick a set
+     │
+     ▼
+ SessionVM ──► Room (set log) ──► RestController ──► SessionService
+                                                    ├─ lock-screen countdown
+                                                    └─ ONE exact alarm → buzz + "Go"
+ finish session
+     │
+     ▼
+ Progression.next() per exercise ──► next session's weight and the "Next time" lines
+```
+
+| Path | What's there |
+|---|---|
+| `data/` | Room database (exercises, plan, sessions, sets, progression state), seed data, settings |
+| `domain/Rules.kt` | Pure Kotlin: time model, weeks and deloads, missed-day schedule, progression |
+| `domain/Repo.kt` | Today, targets, starting and finishing sessions, swaps, the summary |
+| `session/` | The rest timer service, its alarm, and the full-screen Go |
+| `ui/session/` | Warm-up, exercise pager, video player, rest screen, sheets, cool-down |
+| `ui/` | Today, Plan, Settings, Onboarding, Summary |
+
+Built with Kotlin, Jetpack Compose, Room, [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player) and Media3. The Room schema is exported to `app/schemas/` and every change ships with a migration, so updates never wipe your history.
+
+## Credits
+
+Fonts: [Inter](https://rsms.me/inter/) and [Space Grotesk](https://floriankarsten.github.io/space-grotesk/), both under the SIL Open Font License (see `licenses/`). Form videos belong to their YouTube creators and play through YouTube's embedded player.

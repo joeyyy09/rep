@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # publish the APK as a GitHub Release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Load release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.REP_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/rep-release.jks"
+            echo "REP_KEYSTORE=$RUNNER_TEMP/rep-release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No REP_KEYSTORE_B64 secret: signing with a throwaway debug key (APKs won't install as updates)"
+          fi
+      - name: Unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --stacktrace
+      - name: Build release APK
+        env:
+          REP_KEYSTORE_PASSWORD: ${{ secrets.REP_KEYSTORE_PASSWORD }}
+          REP_KEY_ALIAS: ${{ secrets.REP_KEY_ALIAS }}
+        run: ./gradlew assembleRelease --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: rep-apk
+          path: app/build/outputs/apk/release/app-release.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk rep.apk
+          gh release create "build-${{ github.run_number }}" rep.apk \
+            --title "Rep build ${{ github.run_number }}" \
+            --notes "Built from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" \
+            --target "$GITHUB_SHA" --latest

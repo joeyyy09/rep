@@ -1,0 +1,20 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Release signing key: lives outside the repo and in GitHub secrets, never in git
+*.jks
+*.keystore
+keystore.properties
+# Personal brief from the handoff: kept on this Mac only, not published
+CLAUDE.md
+REP_HANDOFF.md
+MEALS.md
+data/meals.json
+docs/*.md
+mockups/
+screens/
+previous-web-app/

@@ -26,8 +26,8 @@ data class Settings(
     val videoOnData: Boolean = true,
     /** Epoch day of the Monday that starts week 1; -1 until the first session. */
     val programStart: Long = -1,
-    val bodyweight: Double = 59.0,
-    val goal: Double = 65.0,
+    val bodyweight: Double = 70.0,
+    val goal: Double = 70.0,
     val smallestPlate: Double = 2.5,
     val sledKg: Double = 0.0,
     val hasAddon: Boolean = false,
@@ -36,6 +36,14 @@ data class Settings(
     val deloadWeek: Long = -1,
     /** Mondays on which the offers were dismissed, so they aren't shown again that week. */
     val dismissedOfferWeek: Long = -1,
+    /** When [bodyweight] was last set (epoch ms); -1 if never. A newer reading from health is offered, never applied. */
+    val bodyweightAt: Long = -1,
+    /** Connect was tapped and at least one type allowed. */
+    val healthConnected: Boolean = false,
+    /** The Connect row on Today was closed. */
+    val healthRowDismissed: Boolean = false,
+    /** Epoch ms from which finished sessions are sent to health; -1 = off. */
+    val healthSendSince: Long = -1,
 )
 
 class Prefs(private val context: Context) {
@@ -54,6 +62,10 @@ class Prefs(private val context: Context) {
         val restart = longPreferencesKey("restartWeek")
         val deload = longPreferencesKey("deloadWeek")
         val dismissed = longPreferencesKey("dismissedOfferWeek")
+        val bwAt = longPreferencesKey("bodyweightAt")
+        val hConnected = booleanPreferencesKey("healthConnected")
+        val hRow = booleanPreferencesKey("healthRowDismissed")
+        val hSend = longPreferencesKey("healthSendSince")
     }
 
     val settings: Flow<Settings> = context.store.data.map { it.toSettings() }
@@ -67,19 +79,24 @@ class Prefs(private val context: Context) {
         alertMode = this[K.alert] ?: 1,
         videoOnData = this[K.video] ?: true,
         programStart = this[K.programStart] ?: -1,
-        bodyweight = this[K.bw] ?: 59.0,
-        goal = this[K.goal] ?: 65.0,
+        bodyweight = this[K.bw] ?: 70.0,
+        goal = this[K.goal] ?: 70.0,
         smallestPlate = this[K.plate] ?: 2.5,
         sledKg = this[K.sled] ?: 0.0,
         hasAddon = this[K.addon] ?: false,
         restartWeek = this[K.restart] ?: -1,
         deloadWeek = this[K.deload] ?: -1,
         dismissedOfferWeek = this[K.dismissed] ?: -1,
+        bodyweightAt = this[K.bwAt] ?: -1,
+        healthConnected = this[K.hConnected] ?: false,
+        healthRowDismissed = this[K.hRow] ?: false,
+        healthSendSince = this[K.hSend] ?: -1,
     )
 
     suspend fun update(f: (Settings) -> Settings) {
         context.store.edit { p ->
-            val s = f(p.toSettings())
+            val old = p.toSettings()
+            val s = f(old)
             p[K.onboarded] = s.onboarded
             p[K.gymStart] = s.gymStartMin
             p[K.days] = s.trainingDays.sorted().joinToString(",")
@@ -94,6 +111,10 @@ class Prefs(private val context: Context) {
             p[K.restart] = s.restartWeek
             p[K.deload] = s.deloadWeek
             p[K.dismissed] = s.dismissedOfferWeek
+            p[K.bwAt] = if (s.bodyweight != old.bodyweight && s.bodyweightAt == old.bodyweightAt) System.currentTimeMillis() else s.bodyweightAt
+            p[K.hConnected] = s.healthConnected
+            p[K.hRow] = s.healthRowDismissed
+            p[K.hSend] = s.healthSendSince
         }
     }
 }

@@ -41,6 +41,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.rep.RepApp
 import app.rep.ui.eat.rememberMealPlanImport
+import app.rep.ui.health.HealthSettings
+import app.rep.ui.health.WeightOffer
 import app.rep.data.Settings
 import app.rep.domain.DayNames
 import app.rep.domain.fmtKg
@@ -82,13 +84,13 @@ private fun PermRows(perms: List<Perm>) {
 }
 
 @Composable
-private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
     SectionLabel(title)
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(RepColors.Surface).padding(horizontal = 16.dp, vertical = 8.dp), content = content)
 }
 
 @Composable
-private fun SettingRow(name: String, sub: String, trailing: @Composable () -> Unit) {
+internal fun SettingRow(name: String, sub: String, trailing: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(name, style = RepType.BodyStrong, color = RepColors.Ink)
@@ -99,7 +101,7 @@ private fun SettingRow(name: String, sub: String, trailing: @Composable () -> Un
 }
 
 @Composable
-private fun Toggle(on: Boolean, onFlip: () -> Unit) {
+internal fun Toggle(on: Boolean, onFlip: () -> Unit) {
     Box(
         Modifier.width(52.dp).height(32.dp).clip(Pill).background(if (on) RepColors.Ember else Color.Transparent)
             .border(1.5.dp, if (on) RepColors.Ember else RepColors.Stroke, Pill).clickable(role = Role.Switch, onClick = onFlip).padding(4.dp),
@@ -163,6 +165,15 @@ fun SettingsScreen(onBack: () -> Unit) {
             SettingRow("Increments", "Stacks and cables 2.5 kg · plates 5 kg/side · from the exercise library") {}
         }
         Group("Body") {
+            SettingRow("Bodyweight", "") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    StepBtn("−", "Bodyweight down half a kilogram", { upd { it.copy(bodyweight = it.bodyweight - 0.5) } }, style = RepType.Heading)
+                    Text("${fmtKg(st.bodyweight)} kg", style = RepType.Number, color = RepColors.Ink)
+                    StepBtn("+", "Bodyweight up half a kilogram", { upd { it.copy(bodyweight = it.bodyweight + 0.5) } }, style = RepType.Heading)
+                }
+            }
+            val latestWeight by app.health.latestWeight.collectAsState()
+            WeightOffer(st, latestWeight) { scope.launch { app.health.useWeight(it) } }
             SettingRow("Goal weight", "The dashed line on Progress") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StepBtn("−", "Goal down", { upd { it.copy(goal = it.goal - 1) } }, style = RepType.Heading)
@@ -178,6 +189,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             }
         }
+        HealthSettings()
         Group("Backup") {
             SettingRow("Weekly backup", "Sunday JSON export to a folder you pick · coming in M4") {}
         }
@@ -211,7 +223,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(RepColors.Surface).border(1.dp, RepColors.Ember, RoundedCornerShape(18.dp)).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Night ${timeText(st.gymStartMin)}", style = RepType.Heading, color = RepColors.Ink)
-                    Text("Dinner 2 h before, after-gym snack around 11:15 PM. End times are estimated from the start.", style = RepType.Small, color = RepColors.Muted)
+                    Text("End times are worked out from this.", style = RepType.Small, color = RepColors.Muted)
                 }
                 StepBtn("−", "Earlier", { upd { it.copy(gymStartMin = (it.gymStartMin - 30).mod(1440)) } }, style = RepType.Heading)
                 StepBtn("+", "Later", { upd { it.copy(gymStartMin = (it.gymStartMin + 30).mod(1440)) } }, style = RepType.Heading)

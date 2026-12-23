@@ -91,7 +91,7 @@ Cool-down: Hamstring stretch (30 s each leg); Couch stretch (30 s each leg); Cal
 
 ## Sun — Rest
 
-Walk 20–30 min, stretch, eat full calories, sleep 7–9 h. Chicken batch prep (pepper chicken).
+Walk 20–30 min, stretch, eat full calories, sleep 7–9 h.
 
 ---
 

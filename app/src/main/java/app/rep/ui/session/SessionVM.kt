@@ -168,6 +168,7 @@ class SessionVM(private val sid: Long) : ViewModel() {
         val anyDone = ui.value?.items?.any { it.sets.any { s -> s.done } } ?: false
         if (anyDone) {
             repo.finishSession(sid)
+            app.sendWorkout(sid)
             SessionService.stop(context)
             onDone(sid)
         } else {

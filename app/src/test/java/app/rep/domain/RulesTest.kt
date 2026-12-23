@@ -3,6 +3,7 @@ package app.rep.domain
 import app.rep.data.LoadType
 import app.rep.data.ProgressState
 import app.rep.data.Seed
+import app.rep.data.Session
 import app.rep.domain.Progression.Input
 import app.rep.domain.Progression.SetResult
 import org.junit.Assert.assertEquals
@@ -131,6 +132,15 @@ class ProgressionTest {
     @Test fun skippedExerciseKeepsState() {
         val prev = ProgressState("x", 30.0)
         assertEquals(prev, Progression.next(input(emptyList(), -1, prev = prev)))
+    }
+
+    @Test fun pickingAnotherDayAfterASessionOffersThatDay() {
+        fun done(day: Long) = Session(id = day, date = 0, planDayId = day, week = 1, startedAt = day, endedAt = day + 1)
+        assertNull(Schedule.doneSession(emptyList(), null))
+        assertEquals(1L, Schedule.doneSession(listOf(done(1)), null)?.planDayId)
+        assertNull(Schedule.doneSession(listOf(done(1)), 2))
+        assertEquals(1L, Schedule.doneSession(listOf(done(1), done(2)), 1)?.planDayId)
+        assertEquals(2L, Schedule.doneSession(listOf(done(1), done(2)), null)?.planDayId)
     }
 
     @Test fun formatting() {

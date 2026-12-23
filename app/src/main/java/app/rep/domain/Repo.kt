@@ -28,6 +28,7 @@ data class TodayInfo(
     val day: PlanDay?,
     /** True when the session isn't today's usual one ("Tue · running Push A"). */
     val shifted: Boolean,
+    /** Finished today. When another day was picked, only a session of that day counts. */
     val doneToday: Session?,
     val doneThisWeek: List<Long>,
     val deloadOffer: Boolean,
@@ -66,7 +67,7 @@ class Repo(val db: RepDb, val prefs: Prefs) {
         val thisWeek = finished.filter { it.date >= monday && it.date <= monday + 6 }.sortedBy { it.startedAt }
         val doneIds = thisWeek.map { it.planDayId }
         val days = plan.daysNow()
-        val doneToday = thisWeek.lastOrNull { it.date == date.toEpochDay() }
+        val doneToday = Schedule.doneSession(thisWeek.filter { it.date == date.toEpochDay() }, override)
         val day = when {
             override != null -> days.firstOrNull { it.id == override }
             doneToday != null -> days.firstOrNull { it.id == doneToday.planDayId }

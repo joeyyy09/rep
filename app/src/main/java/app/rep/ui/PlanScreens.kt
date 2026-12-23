@@ -101,7 +101,7 @@ fun PlanScreen(onDay: (Long) -> Unit, onSettings: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text("${DayNames.short(d.weekday)} · ${d.name}", style = RepType.BodyStrong, color = RepColors.Ink)
                     Text(
-                        if (d.kind == "rest") "Walk · pepper chicken batch"
+                        if (d.kind == "rest") "Walk, eat, sleep"
                         else "${list.sumOf { it.sets }} sets · $mins min · ends ${TimeModel.endText(s.gymStartMin, mins).removeSuffix(" PM")}" +
                             if (!training) " · not a training day" else "",
                         style = RepType.Small, color = RepColors.Muted,

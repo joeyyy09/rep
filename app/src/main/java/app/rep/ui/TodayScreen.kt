@@ -31,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,11 @@ import app.rep.domain.DayNames
 import app.rep.domain.TimeModel
 import app.rep.domain.TodayInfo
 import app.rep.domain.monday
+import app.rep.health.HealthStatus
+import app.rep.ui.health.ConnectRow
+import app.rep.ui.health.HealthStrip
+import app.rep.ui.health.OnResume
+import app.rep.ui.health.rememberHealthActions
 import app.rep.ui.session.SessionVM
 import app.rep.ui.theme.RepColors
 import app.rep.ui.theme.RepType
@@ -139,7 +145,15 @@ class TodayVM : ViewModel() {
 @Composable
 fun TodayScreen(onSession: (Long) -> Unit, onEditDay: (Long) -> Unit, onSummary: (Long) -> Unit) {
     val vm: TodayVM = viewModel { TodayVM() }
+    val app = RepApp.instance
+    val scope = rememberCoroutineScope()
+    val settings by app.prefs.settings.collectAsState(null)
+    val access by app.health.access.collectAsState()
+    val healthNow by app.health.today.collectAsState()
+    val healthActions = rememberHealthActions { app.health.refreshToday() }
+    OnResume { app.health.refreshToday() }
     val ui = vm.ui.collectAsState().value ?: return
+    val health = healthNow?.takeIf { it.date == LocalDate.now() }
     val info = ui.info
     val day = info.day
     var pickDay by remember { mutableStateOf(false) }
@@ -192,7 +206,18 @@ fun TodayScreen(onSession: (Long) -> Unit, onEditDay: (Long) -> Unit, onSummary:
                 StartButton("${day?.name ?: "Session"} done", "See tonight's summary", 1f) { onSummary(info.doneToday.id) }
             }
             day != null -> StartButton("Start ${day.name}", ui.meta, null) { vm.start(day.id, onSession) }
-            else -> RestCard()
+            else -> RestCard(health?.steps)
+        }
+
+        val restDay = active == null && info.doneToday == null && day == null
+        if (health != null && (health.empty || !restDay || health.sleep != null || health.resting != null)) {
+            VSpace(12.dp)
+            HealthStrip(health, showSteps = !restDay)
+        }
+        val a = access
+        if (a != null && !a.connected && a.status != HealthStatus.UNAVAILABLE && settings?.healthRowDismissed == false) {
+            VSpace(12.dp)
+            ConnectRow(a, healthActions.connect) { scope.launch { app.prefs.update { it.copy(healthRowDismissed = true) } } }
         }
 
         if (day != null && info.doneToday == null) {
@@ -294,11 +319,15 @@ private fun ListRow(lead: @Composable () -> Unit, title: String, sub: String?, t
 }
 
 @Composable
-private fun RestCard() {
+private fun RestCard(steps: Long?) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(RepColors.Surface).padding(20.dp)) {
         Text("Rest and grow", style = RepType.Title, color = RepColors.Rest)
         VSpace(6.dp)
-        Text("Muscle rebuilds today. Walk 20–30 min, eat your full 2,800 kcal, sleep 8 hours.", style = RepType.Body, color = RepColors.Ink2)
+        Text("Muscle rebuilds today. Walk 20–30 min, eat to your plan, sleep 8 hours.", style = RepType.Body, color = RepColors.Ink2)
+        if (steps != null) {
+            VSpace(10.dp)
+            Text("${"%,d".format(steps)} steps so far today", style = RepType.BodyStrong, color = RepColors.Ink)
+        }
     }
 }
 

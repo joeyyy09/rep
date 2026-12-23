@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import app.rep.RepApp
 import app.rep.domain.DayNames
 import app.rep.domain.Summary
+import app.rep.health.HealthType
+import app.rep.health.HeartStats
+import app.rep.ui.health.OnResume
 import app.rep.ui.theme.RepColors
 import app.rep.ui.theme.RepType
 import java.text.NumberFormat
@@ -42,9 +46,17 @@ import java.time.LocalDate
 
 @Composable
 fun SummaryScreen(sid: Long, onDone: () -> Unit) {
+    val app = RepApp.instance
     var s by remember { mutableStateOf<Summary?>(null) }
-    LaunchedEffect(sid) { s = RepApp.instance.repo.summary(sid) }
+    LaunchedEffect(sid) { s = app.repo.summary(sid) }
     val sum = s ?: return
+    var heart by remember { mutableStateOf<HeartStats?>(null) }
+    val access by app.health.access.collectAsState()
+    // A watch syncs minutes or hours after the session, so look again every time this screen comes back.
+    OnResume(sum.session.id) {
+        app.sendWorkout(sid)
+        heart = app.health.sessionHeart(sum.session)
+    }
     val date = LocalDate.ofEpochDay(sum.session.date)
     Column(Modifier.fillMaxSize().background(RepColors.Ground).statusBarsPadding().navigationBarsPadding()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
@@ -56,6 +68,17 @@ fun SummaryScreen(sid: Long, onDone: () -> Unit) {
                 Stat("${sum.minutes}", "min", "Time", Modifier.weight(1f))
                 Stat("${sum.workingSets}", "", "Working sets", Modifier.weight(1f))
                 Stat(NumberFormat.getIntegerInstance().format(sum.kgLifted.toLong()), "", "kg lifted", Modifier.weight(1f))
+            }
+            val h = heart
+            if (h != null) {
+                VSpace(10.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Stat("${h.avg}", "bpm", "Average heart rate", Modifier.weight(1f))
+                    Stat("${h.peak}", "bpm", "Peak heart rate", Modifier.weight(1f))
+                }
+            } else if (access?.reading == true && HealthType.HEART in access!!.granted && sum.session.date >= LocalDate.now().toEpochDay() - 1) {
+                VSpace(10.dp)
+                Text("Heart rate appears here after your watch syncs.", style = RepType.Small, color = RepColors.Muted)
             }
             VSpace(16.dp)
             Row(
@@ -95,7 +118,7 @@ fun SummaryScreen(sid: Long, onDone: () -> Unit) {
             }
             VSpace(24.dp)
         }
-        Text("Have the after-gym milk and banana: +9 g protein.", style = RepType.Body, color = RepColors.Ink2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp))
+        Text("Have your after-gym snack, then get some sleep.", style = RepType.Body, color = RepColors.Ink2, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp))
         Box(Modifier.padding(20.dp)) { PrimaryButton("Done", Modifier.fillMaxWidth(), onClick = onDone) }
     }
 }

@@ -77,8 +77,17 @@ Every push to `main` builds a new APK and publishes it as the latest release aut
 - **Eating out?** A meal can be "log later": Rep tells you how much it needs to cover so you still hit your targets.
 - **Shopping list** for the week with tickboxes, plus a water counter.
 
-### 📊 Progress (coming)
-Bodyweight trends, strength charts and progress photos.
+### ❤️ Health Connect (optional)
+- Tap **Connect** and Today shows your steps, last night's sleep and resting heart rate.
+- **After a session**: average and peak heart rate, once your watch has synced (not live).
+- Each type is its own permission, and Rep works the same without any of them. Rep never uploads or logs your health data.
+- If Health Connect has a newer bodyweight, Rep offers it and changes nothing until you tap.
+- **Send finished workouts** is off by default. Turned on, it adds each session's name, start and end time.
+- Built into Android 14 and later; on Android 12 and 13 it's a separate app from the Play Store.
+
+### 📊 Progress (health trends ready)
+- 7 days of steps, sleep and resting heart rate, and 30 days of bodyweight against your goal.
+- Still to come: strength charts and training history.
 
 ## Your meal plan
 
@@ -173,8 +182,9 @@ If you publish your own version, change the `applicationId` in `app/build.gradle
 | `domain/Repo.kt` | Today, targets, starting and finishing sessions, swaps, the summary |
 | `session/` | The rest timer service, its alarm, and the full-screen Go |
 | `ui/session/` | Warm-up, exercise pager, video player, rest screen, sheets, cool-down |
+| `health/`, `ui/health/` | Health Connect: reading, day and sleep rules, permissions, settings |
 | `ui/eat/` | Eat tab, recipes, Quick add, shopping list |
-| `ui/` | Today, Plan, Settings, Onboarding, Summary |
+| `ui/` | Today, Progress, Plan, Settings, Onboarding, Summary |
 
 Built with Kotlin, Jetpack Compose, Room, [android-youtube-player](https://github.com/PierfrancescoSoffritti/android-youtube-player) and Media3. The Room schema is exported to `app/schemas/` and every change ships with a migration, so updates never wipe your history.
 

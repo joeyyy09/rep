@@ -3,6 +3,7 @@ package app.rep.domain
 import app.rep.data.LoadType
 import app.rep.data.PlanDay
 import app.rep.data.ProgressState
+import app.rep.data.Session
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -75,6 +76,14 @@ object Schedule {
         }
         return remaining.firstOrNull()
     }
+
+    /**
+     * @param finishedToday sessions finished today, oldest first
+     * @param picked the plan day picked with "Do a different day", or null
+     * @return the session to show as done, or null if the picked day can still be started.
+     */
+    fun doneSession(finishedToday: List<Session>, picked: Long?): Session? =
+        finishedToday.lastOrNull { picked == null || it.planDayId == picked }
 }
 
 /** Reps-left chip on the last set. */

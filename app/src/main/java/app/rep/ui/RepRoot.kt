@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -98,7 +96,7 @@ private fun Main(onSession: (Long) -> Unit, onEditDay: (Long) -> Unit, onSetting
             when (tab) {
                 0 -> TodayScreen(onSession, onEditDay, onSummary)
                 1 -> EatScreen(onRecipe)
-                2 -> Placeholder("Progress", "Bodyweight, strength and history arrive in M3. Every set you log now is already saved for it.")
+                2 -> ProgressScreen()
                 else -> PlanScreen(onEditDay, onSettings)
             }
         }
@@ -121,15 +119,5 @@ private fun Tab(icon: ImageVector, label: String, on: Boolean, modifier: Modifie
     ) {
         Icon(icon, null, tint = if (on) RepColors.Ember else RepColors.Muted, modifier = Modifier.size(24.dp))
         Text(label, style = RepType.Small, color = if (on) RepColors.Ember else RepColors.Muted)
-    }
-}
-
-@Composable
-private fun Placeholder(title: String, body: String) {
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(20.dp)) {
-        VSpace(24.dp)
-        Text(title, style = RepType.Display, color = RepColors.Ink)
-        VSpace(8.dp)
-        Text(body, style = RepType.Body, color = RepColors.Muted)
     }
 }

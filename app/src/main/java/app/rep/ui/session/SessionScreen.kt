@@ -155,6 +155,7 @@ private fun TrainPager(ui: SessionUi, vm: SessionVM, onQuit: () -> Unit, onCoolD
     LaunchedEffect(pager.isScrollInProgress) { if (pager.isScrollInProgress) video.pause() }
 
     fun goNext(from: ExerciseUi) {
+        RestController.clearGo() // "Go: set 2" was about the exercise just finished
         val i = items.indexOfFirst { it.se.id == from.se.id }
         val next = items.withIndex().firstOrNull { (k, v) -> k > i && !v.se.finished }?.index
             ?: items.withIndex().firstOrNull { (k, v) -> k != i && !v.se.finished }?.index
